@@ -1,0 +1,287 @@
+// ===== VARIABLES =====
+$green-dark: #1f5a2b;
+$green-dark-hover: #17441f;
+$green-dark-active: #123618;
+$green-light: #cfffa6;
+$green-bg: #f4fbec;
+$white: #ffffff;
+$border-grey: #dadce0;
+$input-grey: #adb5bd;
+
+$delay-1: 0.2s;
+$delay-2: 0.4s;
+$delay-3: 0.6s;
+
+// ===== MIXINS =====
+// fade-in-up animation, with optional delay
+@mixin fade-in-up($delay: 0s) {
+  animation: fade-in-up 0.8s ease-out both;
+  animation-delay: $delay;
+}
+
+// uppercase headings (used in the CV)
+@mixin uppercase-title($size, $spacing) {
+  font-size: $size;
+  letter-spacing: $spacing;
+  text-transform: uppercase;
+}
+
+// solid button colors
+@mixin fill-button {
+  --bs-btn-color: #{$white};
+  --bs-btn-bg: #{$green-dark};
+  --bs-btn-border-color: #{$green-dark};
+  --bs-btn-hover-color: #{$white};
+  --bs-btn-hover-bg: #{$green-dark-hover};
+  --bs-btn-hover-border-color: #{$green-dark-hover};
+  --bs-btn-active-color: #{$white};
+  --bs-btn-active-bg: #{$green-dark-active};
+  --bs-btn-active-border-color: #{$green-dark-active};
+}
+
+// outline button colors
+@mixin outline-button {
+  --bs-btn-color: #{$green-dark};
+  --bs-btn-border-color: #{$green-dark};
+  --bs-btn-hover-color: #{$white};
+  --bs-btn-hover-bg: #{$green-dark};
+  --bs-btn-hover-border-color: #{$green-dark};
+  --bs-btn-active-color: #{$white};
+  --bs-btn-active-bg: #{$green-dark-hover};
+  --bs-btn-active-border-color: #{$green-dark-hover};
+}
+
+// ===== KEYFRAMES =====
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ===== BOOTSTRAP COLORS (official CSS variables) =====
+// the rgb values below are the rgb version of $green-dark and $green-dark-hover
+:root {
+  --bs-primary: #{$green-dark};
+  --bs-primary-rgb: 31, 90, 43;
+  --bs-link-color: #{$green-dark};
+  --bs-link-color-rgb: 31, 90, 43;
+  --bs-link-hover-color: #{$green-dark-hover};
+  --bs-link-hover-color-rgb: 23, 68, 31;
+}
+
+// ===== BUTTONS =====
+.btn-brand {
+  @include fill-button;
+}
+
+.btn-brand-outline {
+  @include outline-button;
+}
+
+// ===== ANIMATIONS =====
+// home hero: each element starts a little after the previous one
+.hero-title {
+  @include fade-in-up;
+}
+
+.hero-subtitle {
+  @include fade-in-up($delay-1);
+}
+
+.hero-intro {
+  @include fade-in-up($delay-2);
+}
+
+#hero .btn {
+  @include fade-in-up($delay-3);
+}
+
+// utility classes for the other pages
+.fade-in {
+  @include fade-in-up;
+}
+
+.delay-1 {
+  animation-delay: $delay-1;
+}
+
+.delay-2 {
+  animation-delay: $delay-2;
+}
+
+.delay-3 {
+  animation-delay: $delay-3;
+}
+
+// respect users who disabled animations in their system
+.hero-title,
+.hero-subtitle,
+.hero-intro,
+#hero .btn,
+.fade-in {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+// ===== HOME: HERO =====
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero-text {
+  display: flex;
+  align-items: center;
+  padding: 3rem clamp(1.5rem, 5vw, 5rem);
+  background: linear-gradient(135deg, $green-bg 0%, $green-light 100%);
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 700;
+}
+
+.highlighted-name {
+  color: $green-dark;
+  background-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  text-decoration-color: $green-dark;
+
+  &:hover {
+    color: $green-dark-hover;
+    text-decoration-color: $green-dark;
+  }
+}
+
+.hero-subtitle {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+}
+
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px $green-dark;
+}
+
+.hero-intro {
+  max-width: 60ch;
+  font-size: 1.15rem;
+}
+
+.hero-photo {
+  position: relative;
+  min-height: 280px;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// ===== HOME: SKILLS =====
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+// ===== CV PAGE =====
+.cv-sidebar {
+  background-color: $green-light;
+}
+
+.cv-name {
+  @include uppercase-title(2rem, 0.3em);
+}
+
+.cv-section-title {
+  @include uppercase-title(1.1rem, 0.2em);
+  font-weight: 700;
+}
+
+// ===== ABOUT PAGE =====
+.profile-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+}
+
+// ===== CONTACT PAGE (Google Form style) =====
+.contact-page {
+  background-color: $green-light;
+}
+
+.form-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.gf-card {
+  background: $white;
+  border: 1px solid $border-grey;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.gf-header {
+  border-top: 10px solid $green-dark;
+}
+
+.gf-input {
+  border: 0;
+  border-bottom: 1px solid $input-grey;
+  border-radius: 0;
+  padding-left: 0;
+  background-color: transparent;
+  box-shadow: none;
+
+  &:focus {
+    border-bottom: 2px solid $green-dark;
+    box-shadow: none;
+  }
+}
+
+.gf-btn {
+  background-color: $green-dark;
+  border-color: $green-dark;
+  color: $white;
+  padding: 0.5rem 1.5rem;
+
+  &:hover {
+    background-color: $green-dark-hover;
+    border-color: $green-dark-hover;
+    color: $white;
+  }
+}
+
+// ===== FOOTER =====
+.site-footer {
+  background-color: $green-dark;
+  color: $white;
+
+  a {
+    color: $green-light;
+
+    &:hover {
+      color: $white;
+    }
+  }
+}

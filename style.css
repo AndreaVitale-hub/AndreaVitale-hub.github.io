@@ -1,0 +1,238 @@
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+:root {
+  --bs-primary: #1f5a2b;
+  --bs-primary-rgb: 31, 90, 43;
+  --bs-link-color: #1f5a2b;
+  --bs-link-color-rgb: 31, 90, 43;
+  --bs-link-hover-color: #17441f;
+  --bs-link-hover-color-rgb: 23, 68, 31;
+}
+
+.btn-brand {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #1f5a2b;
+  --bs-btn-border-color: #1f5a2b;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #17441f;
+  --bs-btn-hover-border-color: #17441f;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #123618;
+  --bs-btn-active-border-color: #123618;
+}
+
+.btn-brand-outline {
+  --bs-btn-color: #1f5a2b;
+  --bs-btn-border-color: #1f5a2b;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #1f5a2b;
+  --bs-btn-hover-border-color: #1f5a2b;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #17441f;
+  --bs-btn-active-border-color: #17441f;
+}
+
+.hero-title {
+  animation: fade-in-up 0.8s ease-out both;
+  animation-delay: 0s;
+}
+
+.hero-subtitle {
+  animation: fade-in-up 0.8s ease-out both;
+  animation-delay: 0.2s;
+}
+
+.hero-intro {
+  animation: fade-in-up 0.8s ease-out both;
+  animation-delay: 0.4s;
+}
+
+#hero .btn {
+  animation: fade-in-up 0.8s ease-out both;
+  animation-delay: 0.6s;
+}
+
+.fade-in {
+  animation: fade-in-up 0.8s ease-out both;
+  animation-delay: 0s;
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+
+.delay-2 {
+  animation-delay: 0.4s;
+}
+
+.delay-3 {
+  animation-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-subtitle,
+  .hero-intro,
+  #hero .btn,
+  .fade-in {
+    animation: none;
+  }
+}
+
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 992px) {
+  .hero-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero-text {
+  display: flex;
+  align-items: center;
+  padding: 3rem clamp(1.5rem, 5vw, 5rem);
+  background: linear-gradient(135deg, #f4fbec 0%, #cfffa6 100%);
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 700;
+}
+
+.highlighted-name {
+  color: #1f5a2b;
+  background-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  text-decoration-color: #1f5a2b;
+}
+.highlighted-name:hover {
+  color: #17441f;
+  text-decoration-color: #1f5a2b;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+}
+
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #1f5a2b;
+}
+
+.hero-intro {
+  max-width: 60ch;
+  font-size: 1.15rem;
+}
+
+.hero-photo {
+  position: relative;
+  min-height: 280px;
+}
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cv-sidebar {
+  background-color: #cfffa6;
+}
+
+.cv-name {
+  font-size: 2rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.cv-section-title {
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.profile-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+}
+
+.contact-page {
+  background-color: #cfffa6;
+}
+
+.form-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.gf-card {
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.gf-header {
+  border-top: 10px solid #1f5a2b;
+}
+
+.gf-input {
+  border: 0;
+  border-bottom: 1px solid #adb5bd;
+  border-radius: 0;
+  padding-left: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+.gf-input:focus {
+  border-bottom: 2px solid #1f5a2b;
+  box-shadow: none;
+}
+
+.gf-btn {
+  background-color: #1f5a2b;
+  border-color: #1f5a2b;
+  color: #ffffff;
+  padding: 0.5rem 1.5rem;
+}
+.gf-btn:hover {
+  background-color: #17441f;
+  border-color: #17441f;
+  color: #ffffff;
+}
+
+.site-footer {
+  background-color: #1f5a2b;
+  color: #ffffff;
+}
+.site-footer a {
+  color: #cfffa6;
+}
+.site-footer a:hover {
+  color: #ffffff;
+}/*# sourceMappingURL=style.css.map */
