@@ -96,7 +96,7 @@
 
           <div class="gf-card">
             <label for="reason" class="form-label"
-              >Why do you contact me? <span class="text-danger">*</span></label
+              > Motivo del contatto <span class="text-danger">*</span></label
             >
             <select
               class="form-select gf-input"
@@ -173,7 +173,7 @@
 
           emailjs.sendForm("serviceform", "template_x627u7j", this).then(
             function () {
-              alert("message inviato, grazie!");
+              alert("Messaggio inviato, grazie!");
               document.getElementById("contact-form").reset();
             },
             function (error) {
